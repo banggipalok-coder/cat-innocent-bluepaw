@@ -211,15 +211,17 @@ def main():
     # trail last: foreground prints stay fully visible, ending at blue paw
     n = draw_trail(d)
     assert n == 9, n
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(out_dir, exist_ok=True)
+    out_main = os.path.join(out_dir, "entry.png")
+    img.save(out_main, format="PNG", optimize=True)
     here = os.path.dirname(os.path.abspath(__file__))
     out_local = os.path.join(here, "entry.png")
-    img.save(out_local, format="PNG", optimize=True)
     try:
-        os.makedirs("/output", exist_ok=True)
-        img.save("/output/entry.png", format="PNG", optimize=True)
+        img.save(out_local, format="PNG", optimize=True)
     except OSError:
         pass
-    print(f"wrote {out_local} prints={n}")
+    print(f"wrote {out_main} prints={n}")
 
 
 if __name__ == "__main__":
